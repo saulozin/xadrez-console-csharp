@@ -16,5 +16,10 @@ namespace Proj001xadrez.TabXadrez
             Cor = cor;
             QteMovimentos = 0;
         }
+
+        public void IncrementarQteMovimentos()
+        {
+            QteMovimentos++;
+        }
     }
 }

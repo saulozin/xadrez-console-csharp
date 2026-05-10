@@ -61,5 +61,18 @@ namespace Proj001xadrez.TabXadrez
             _pecas[pos.Linha, pos.Coluna] = peca;
             peca.Posicao = pos;
         }
+
+        public Peca RemoverPeca(Posicao pos)
+        {
+            if(Peca(pos) == null)
+            {
+                return null;
+            }
+
+            Peca aux = Peca(pos);
+            aux.Posicao = null;
+            _pecas[pos.Linha, pos.Coluna] = null;
+            return aux;
+        }
     }
 }

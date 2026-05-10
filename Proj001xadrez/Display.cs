@@ -1,5 +1,6 @@
 ﻿using System;
 using Proj001xadrez.TabXadrez;
+using Proj001xadrez.Xadrez;
 
 namespace Proj001xadrez
 {
@@ -42,6 +43,14 @@ namespace Proj001xadrez
                 Console.Write(peca);
                 Console.ForegroundColor = aux;
             }
+        }
+
+        public static PosicaoXadrez LerPosicaoXadrez()
+        {
+            string str = Console.ReadLine();
+            char coluna = str[0];
+            int linha = int.Parse(str[1] + "");
+            return new PosicaoXadrez(coluna, linha);
         }
     }
 }
