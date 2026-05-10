@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Proj001xadrez.Tabuleiro
+namespace Proj001xadrez.TabXadrez
 {
     internal class Posicao
     {

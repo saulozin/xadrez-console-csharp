@@ -1,5 +1,5 @@
 ﻿using System;
-using Proj001xadrez.Tabuleiro;
+using Proj001xadrez.TabXadrez;
 
 namespace Proj001xadrez
 {
@@ -7,9 +7,9 @@ namespace Proj001xadrez
     {
         static void Main(string[] args)
         {
-            Posicao pos1 = new Posicao(3, 4);
+            Tabuleiro tab1 = new Tabuleiro(8, 8);
 
-            Console.WriteLine("Posição: " + pos1);
+            Console.WriteLine("Tabuleiro: " + tab1);
         }
     }
 }
