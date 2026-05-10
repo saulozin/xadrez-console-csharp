@@ -22,5 +22,11 @@ namespace Proj001xadrez.TabXadrez
         {
             return _pecas[linha, coluna];
         }
+
+        public void InserirPeca(Peca peca, Posicao pos)
+        {
+            _pecas[pos.Linha, pos.Coluna] = peca;
+            peca.Posicao = pos;
+        }
     }
 }
