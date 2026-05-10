@@ -21,6 +21,12 @@ namespace Proj001xadrez
                     Console.Write("Origem: ");
                     Posicao origem = Display.LerPosicaoXadrez().ToPosicao();
 
+                    bool[,] posicoesPossiveis = partida.Tab.Peca(origem).MovimentosPossiveis();
+
+                    Console.Clear();
+                    Display.ImprimirTabuleiro(partida.Tab, posicoesPossiveis);
+
+                    Console.WriteLine();
                     Console.Write("Destino: ");
                     Posicao destino = Display.LerPosicaoXadrez().ToPosicao();
 
