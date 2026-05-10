@@ -7,9 +7,11 @@ namespace Proj001xadrez
     {
         static void Main(string[] args)
         {
-            Tabuleiro tab1 = new Tabuleiro(8, 8);
+            Tabuleiro tab = new Tabuleiro(8, 8);
 
-            Console.WriteLine("Tabuleiro: " + tab1);
+            Display.ImprimirTabuleiro(tab);
+
+            Console.WriteLine();
         }
     }
 }
