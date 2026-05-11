@@ -11,6 +11,7 @@ namespace Proj001xadrez.Xadrez
         public Cor JogadorAtual { get; private set; }
         public bool Terminada { get; private set; }
         public bool Xeque {  get; private set; }
+        public Peca VulneravelEnPassant { get; private set; }
 
         private HashSet<Peca> _pecas;
         private HashSet<Peca> _capturadas;
@@ -22,6 +23,7 @@ namespace Proj001xadrez.Xadrez
             JogadorAtual = Cor.Branca;
             Terminada = false;
             Xeque = false;
+            VulneravelEnPassant = null;
             _pecas = new HashSet<Peca>();
             _capturadas = new HashSet<Peca>();
             InserirPecas();
@@ -58,6 +60,26 @@ namespace Proj001xadrez.Xadrez
                 Tab.InserirPeca(T, destinoT);
             }
 
+            // # Jogada especial en passant
+            if(p is Pawn)
+            {
+                if(origem.Coluna != destino.Coluna && pecaCapturada == null)
+                {
+                    Posicao posP;
+                    if(p.Cor == Cor.Branca)
+                    {
+                        posP = new Posicao(destino.Linha + 1, destino.Coluna);
+                    }
+                    else
+                    {
+                        posP = new Posicao(destino.Linha - 1, destino.Coluna);
+                    }
+
+                    pecaCapturada = Tab.RemoverPeca(posP);
+                    _capturadas.Add(pecaCapturada);
+                }
+            }
+
             return pecaCapturada;
         }
 
@@ -92,6 +114,26 @@ namespace Proj001xadrez.Xadrez
                 T.DecrementarQteMovimentos();
                 Tab.InserirPeca(T, origemT);
             }
+            
+            // # Jogada especial en passant
+            if (p is Pawn)
+            {
+                if(origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
+                {
+                    Peca pawn = Tab.RemoverPeca(destino);
+                    Posicao posP;
+                    if (p.Cor == Cor.Branca)
+                    {
+                        posP = new Posicao(3, destino.Coluna);
+                    }
+                    else
+                    {
+                        posP = new Posicao(4, destino.Coluna);
+                    }
+
+                    Tab.InserirPeca(pawn, posP);
+                }
+            }
         }
 
         public void RealizaJogada(Posicao origem, Posicao destino)
@@ -121,6 +163,18 @@ namespace Proj001xadrez.Xadrez
             {
                 Turno++;
                 _mudaJogador();
+            }
+
+            Peca p = Tab.Peca(destino);
+
+            // # Jogada especial en passant
+            if (p is Pawn && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
+            {
+                VulneravelEnPassant = p;
+            }
+            else
+            {
+                VulneravelEnPassant = null;
             }
         }
 
@@ -294,8 +348,8 @@ namespace Proj001xadrez.Xadrez
 
             for (char i = 'a'; i <= 'h'; i++)
             {
-                InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca));
-                InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta));
+                InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca, this));
+                InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta, this));
             }
 
         }
