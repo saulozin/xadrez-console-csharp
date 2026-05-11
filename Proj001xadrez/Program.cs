@@ -41,6 +41,10 @@ namespace Proj001xadrez
                         Console.ReadLine();
                     }
                 }
+
+                Console.Clear();
+                Display.ImprimirPartida(partida);
+
             }
             catch(TabuleiroException err)
             {
