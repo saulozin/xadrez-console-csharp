@@ -146,6 +146,21 @@ namespace Proj001xadrez.Xadrez
                 throw new TabuleiroException("Você não pode se colocar em Xeque!");
             }
 
+            Peca p = Tab.Peca(destino);
+
+            // #Jogada especial promocao de peca
+            if(p is Pawn)
+            {
+                if((p.Cor == Cor.Branca && destino.Linha == 0) || (p.Cor == Cor.Preta && destino.Linha == 7))
+                {
+                    p = Tab.RemoverPeca(destino);
+                    _pecas.Remove(p);
+                    Peca Queen = new Queen(Tab, p.Cor);
+                    Tab.InserirPeca(Queen, destino);
+                    _pecas.Add(Queen);
+                }
+            }
+
             if (EstaEmXeque(_adversaria(JogadorAtual)))
             {
                 Xeque = true;
@@ -163,9 +178,7 @@ namespace Proj001xadrez.Xadrez
             {
                 Turno++;
                 _mudaJogador();
-            }
-
-            Peca p = Tab.Peca(destino);
+            }            
 
             // # Jogada especial en passant
             if (p is Pawn && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
