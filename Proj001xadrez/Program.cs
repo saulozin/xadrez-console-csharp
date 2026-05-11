@@ -17,11 +17,7 @@ namespace Proj001xadrez
                     try
                     {
                         Console.Clear();
-                        Display.ImprimirTabuleiro(partida.Tab);
-                        Console.WriteLine();
-
-                        Console.WriteLine("Turno: " + partida.Turno);
-                        Console.WriteLine("Aguardando jogada: " + partida.JogadorAtual);
+                        Display.ImprimirPartida(partida);
 
                         Console.WriteLine();
                         Console.Write("Origem: ");

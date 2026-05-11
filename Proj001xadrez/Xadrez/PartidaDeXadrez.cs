@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Proj001xadrez.TabXadrez;
 
 namespace Proj001xadrez.Xadrez
@@ -7,8 +8,10 @@ namespace Proj001xadrez.Xadrez
     {
         public int Turno { get; private set; }
         public Tabuleiro Tab { get; private set; }
-        public Cor JogadorAtual {  get; private set; }
+        public Cor JogadorAtual { get; private set; }
         public bool Terminada { get; private set; }
+        private HashSet<Peca> _pecas;
+        private HashSet<Peca> _capturadas;
 
         public PartidaDeXadrez()
         {
@@ -16,6 +19,8 @@ namespace Proj001xadrez.Xadrez
             Turno = 1;
             JogadorAtual = Cor.Branca;
             Terminada = false;
+            _pecas = new HashSet<Peca>();
+            _capturadas = new HashSet<Peca>();
             InserirPecas();
         }
 
@@ -25,6 +30,10 @@ namespace Proj001xadrez.Xadrez
             p.IncrementarQteMovimentos();
             Peca pecaCapturada = Tab.RemoverPeca(destino);
             Tab.InserirPeca(p, destino);
+            if (pecaCapturada != null)
+            {
+                _capturadas.Add(pecaCapturada);
+            }
         }
 
         public void RealizaJogada(Posicao origem, Posicao destino)
@@ -41,7 +50,7 @@ namespace Proj001xadrez.Xadrez
                 throw new TabuleiroException("Não existe peça na posição de origem escolhida!");
             }
 
-            if(JogadorAtual != Tab.Peca(pos).Cor)
+            if (JogadorAtual != Tab.Peca(pos).Cor)
             {
                 throw new TabuleiroException("A peça de origem escolhida pertence ao adversário!");
             }
@@ -69,47 +78,69 @@ namespace Proj001xadrez.Xadrez
             else
             {
                 JogadorAtual = Cor.Branca;
-            }          
+            }
+        }
+
+        public HashSet<Peca> PecasCapturadas(Cor cor)
+        {
+            HashSet<Peca> aux = new HashSet<Peca>();
+            foreach(Peca x in _capturadas)
+            {
+                if (x.Cor == cor)
+                {
+                    aux.Add(x);
+                }
+            }
+
+            return aux;
+        }
+
+        public HashSet<Peca> PecasEmJogo(Cor cor)
+        {
+            HashSet<Peca> aux = new HashSet<Peca>();
+            foreach (Peca x in _pecas)
+            {
+                if (x.Cor == cor)
+                {
+                    aux.Add(x);
+                }
+            }
+            aux.ExceptWith(PecasCapturadas(cor));
+            return aux;
+        }
+
+        public void InserirNovaPeca(char coluna, int linha, Peca peca)
+        {
+            Tab.InserirPeca(peca, new PosicaoXadrez(coluna, linha).ToPosicao());
+            _pecas.Add(peca);
         }
 
         private void InserirPecas()
         {
-            try
+            InserirNovaPeca('a', 1, new Tower(Tab, Cor.Branca));
+            InserirNovaPeca('b', 1, new Horse(Tab, Cor.Branca));
+            InserirNovaPeca('c', 1, new Bishop(Tab, Cor.Branca));
+            InserirNovaPeca('d', 1, new King(Tab, Cor.Branca));
+            InserirNovaPeca('e', 1, new Queen(Tab, Cor.Branca));
+            InserirNovaPeca('f', 1, new Bishop(Tab, Cor.Branca));
+            InserirNovaPeca('g', 1, new Horse(Tab, Cor.Branca));
+            InserirNovaPeca('h', 1, new Tower(Tab, Cor.Branca));
+
+            InserirNovaPeca('a', 8, new Tower(Tab, Cor.Preta));
+            InserirNovaPeca('b', 8, new Horse(Tab, Cor.Preta));
+            InserirNovaPeca('c', 8, new Bishop(Tab, Cor.Preta));
+            InserirNovaPeca('d', 8, new King(Tab, Cor.Preta));
+            InserirNovaPeca('e', 8, new Queen(Tab, Cor.Preta));
+            InserirNovaPeca('f', 8, new Bishop(Tab, Cor.Preta));
+            InserirNovaPeca('g', 8, new Horse(Tab, Cor.Preta));
+            InserirNovaPeca('h', 8, new Tower(Tab, Cor.Preta));
+
+            for (char i = 'a'; i <= 'h'; i++)
             {
-                Tab.InserirPeca(new Tower(Tab, Cor.Preta), new PosicaoXadrez('a', 8).ToPosicao());
-                Tab.InserirPeca(new Bishop(Tab, Cor.Preta), new PosicaoXadrez('b', 8).ToPosicao());
-                Tab.InserirPeca(new Horse(Tab, Cor.Preta), new PosicaoXadrez('c', 8).ToPosicao());
-                Tab.InserirPeca(new King(Tab, Cor.Preta), new PosicaoXadrez('d', 8).ToPosicao());
-                Tab.InserirPeca(new Queen(Tab, Cor.Preta), new PosicaoXadrez('e', 8).ToPosicao());
-                Tab.InserirPeca(new Horse(Tab, Cor.Preta), new PosicaoXadrez('f', 8).ToPosicao());
-                Tab.InserirPeca(new Bishop(Tab, Cor.Preta), new PosicaoXadrez('g', 8).ToPosicao());
-                Tab.InserirPeca(new Tower(Tab, Cor.Preta), new PosicaoXadrez('h', 8).ToPosicao());
-
-                for (char i = 'a'; i <= 'h'; i++)
-                {
-                    Tab.InserirPeca(new Pawn(Tab, Cor.Preta), new PosicaoXadrez(i, 7).ToPosicao());
-                }
-
-                Tab.InserirPeca(new Tower(Tab, Cor.Branca), new PosicaoXadrez('a', 1).ToPosicao());
-                Tab.InserirPeca(new Bishop(Tab, Cor.Branca), new PosicaoXadrez('b', 1).ToPosicao());
-                Tab.InserirPeca(new Horse(Tab, Cor.Branca), new PosicaoXadrez('c', 1).ToPosicao());
-                Tab.InserirPeca(new Queen(Tab, Cor.Branca), new PosicaoXadrez('d', 1).ToPosicao());
-                Tab.InserirPeca(new King(Tab, Cor.Branca), new PosicaoXadrez('e', 1).ToPosicao());
-                Tab.InserirPeca(new Horse(Tab, Cor.Branca), new PosicaoXadrez('f', 1).ToPosicao());
-                Tab.InserirPeca(new Bishop(Tab, Cor.Branca), new PosicaoXadrez('g', 1).ToPosicao());
-                Tab.InserirPeca(new Tower(Tab, Cor.Branca), new PosicaoXadrez('h', 1).ToPosicao());
-
-                for (char i = 'a'; i <= 'h'; i++)
-                {
-                    Tab.InserirPeca(new Pawn(Tab, Cor.Branca), new PosicaoXadrez(i, 2).ToPosicao());
-                }
-
-                Display.ImprimirTabuleiro(Tab);
+                InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca));
+                InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta));
             }
-            catch (TabuleiroException err)
-            {
-                Console.WriteLine(err.Message);
-            }
+
         }
     }
 }
