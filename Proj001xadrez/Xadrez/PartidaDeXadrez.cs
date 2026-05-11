@@ -38,6 +38,26 @@ namespace Proj001xadrez.Xadrez
                 _capturadas.Add(pecaCapturada);
             }
 
+            // #Jogada especial roque pequeno
+            if (p is King && destino.Coluna == origem.Coluna + 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna + 3);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna + 1);
+                Peca T = Tab.RemoverPeca(origemT);
+                T.IncrementarQteMovimentos();
+                Tab.InserirPeca(T, destinoT);
+            }
+
+            // #Jogada especial roque grande
+            if (p is King && destino.Coluna == origem.Coluna - 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna - 4);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna - 1);
+                Peca T = Tab.RemoverPeca(origemT);
+                T.IncrementarQteMovimentos();
+                Tab.InserirPeca(T, destinoT);
+            }
+
             return pecaCapturada;
         }
 
@@ -52,6 +72,26 @@ namespace Proj001xadrez.Xadrez
             }
 
             Tab.InserirPeca(p, origem);
+
+            // #Jogada especial roque pequeno
+            if (p is King && destino.Coluna == origem.Coluna + 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna + 3);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna + 1);
+                Peca T = Tab.RemoverPeca(destinoT);
+                T.DecrementarQteMovimentos();
+                Tab.InserirPeca(T, origemT);
+            }
+
+            // #Jogada especial roque grande
+            if (p is King && destino.Coluna == origem.Coluna - 2)
+            {
+                Posicao origemT = new Posicao(origem.Linha, origem.Coluna - 4);
+                Posicao destinoT = new Posicao(origem.Linha, origem.Coluna - 1);
+                Peca T = Tab.RemoverPeca(destinoT);
+                T.DecrementarQteMovimentos();
+                Tab.InserirPeca(T, origemT);
+            }
         }
 
         public void RealizaJogada(Posicao origem, Posicao destino)
@@ -238,7 +278,7 @@ namespace Proj001xadrez.Xadrez
             InserirNovaPeca('b', 1, new Horse(Tab, Cor.Branca));
             InserirNovaPeca('c', 1, new Bishop(Tab, Cor.Branca));
             InserirNovaPeca('d', 1, new Queen(Tab, Cor.Branca));
-            InserirNovaPeca('e', 1, new King(Tab, Cor.Branca));
+            InserirNovaPeca('e', 1, new King(Tab, Cor.Branca, this));
             InserirNovaPeca('f', 1, new Bishop(Tab, Cor.Branca));
             InserirNovaPeca('g', 1, new Horse(Tab, Cor.Branca));
             InserirNovaPeca('h', 1, new Tower(Tab, Cor.Branca));
@@ -247,7 +287,7 @@ namespace Proj001xadrez.Xadrez
             InserirNovaPeca('b', 8, new Horse(Tab, Cor.Preta));
             InserirNovaPeca('c', 8, new Bishop(Tab, Cor.Preta));
             InserirNovaPeca('d', 8, new Queen(Tab, Cor.Preta));
-            InserirNovaPeca('e', 8, new King(Tab, Cor.Preta));
+            InserirNovaPeca('e', 8, new King(Tab, Cor.Preta, this));
             InserirNovaPeca('f', 8, new Bishop(Tab, Cor.Preta));
             InserirNovaPeca('g', 8, new Horse(Tab, Cor.Preta));
             InserirNovaPeca('h', 8, new Tower(Tab, Cor.Preta));
