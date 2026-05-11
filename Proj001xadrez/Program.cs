@@ -19,7 +19,6 @@ namespace Proj001xadrez
                         Console.Clear();
                         Display.ImprimirPartida(partida);
 
-                        Console.WriteLine();
                         Console.Write("Origem: ");
                         Posicao origem = Display.LerPosicaoXadrez().ToPosicao();
                         partida.ValidarPosicaoDeOrigem(origem);

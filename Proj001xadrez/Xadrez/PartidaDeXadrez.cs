@@ -10,6 +10,8 @@ namespace Proj001xadrez.Xadrez
         public Tabuleiro Tab { get; private set; }
         public Cor JogadorAtual { get; private set; }
         public bool Terminada { get; private set; }
+        public bool Xeque {  get; private set; }
+
         private HashSet<Peca> _pecas;
         private HashSet<Peca> _capturadas;
 
@@ -19,12 +21,13 @@ namespace Proj001xadrez.Xadrez
             Turno = 1;
             JogadorAtual = Cor.Branca;
             Terminada = false;
+            Xeque = false;
             _pecas = new HashSet<Peca>();
             _capturadas = new HashSet<Peca>();
             InserirPecas();
         }
 
-        public void ExecutaMovimento(Posicao origem, Posicao destino)
+        public Peca ExecutaMovimento(Posicao origem, Posicao destino)
         {
             Peca p = Tab.RemoverPeca(origem);
             p.IncrementarQteMovimentos();
@@ -34,11 +37,42 @@ namespace Proj001xadrez.Xadrez
             {
                 _capturadas.Add(pecaCapturada);
             }
+
+            return pecaCapturada;
+        }
+
+        public void DesfazMovimento(Posicao origem, Posicao destino, Peca pecaCapturada)
+        {
+            Peca p = Tab.RemoverPeca(destino);
+            p.DecrementarQteMovimentos();
+            if (pecaCapturada != null)
+            {
+                Tab.InserirPeca(pecaCapturada, destino);
+                _capturadas.Remove(pecaCapturada);
+            }
+
+            Tab.InserirPeca(p, origem);
         }
 
         public void RealizaJogada(Posicao origem, Posicao destino)
         {
-            ExecutaMovimento(origem, destino);
+            Peca pecaCapturada = ExecutaMovimento(origem, destino);
+
+            if (EstaEmXeque(JogadorAtual))
+            {
+                DesfazMovimento(origem, destino, pecaCapturada);
+                throw new TabuleiroException("Você não pode se colocar em Xeque!");
+            }
+
+            if (EstaEmXeque(_adversaria(JogadorAtual)))
+            {
+                Xeque = true;
+            }
+            else
+            {
+                Xeque = false;
+            }
+
             Turno++;
             _mudaJogador();
         }
@@ -109,6 +143,49 @@ namespace Proj001xadrez.Xadrez
             return aux;
         }
 
+        private Cor _adversaria(Cor cor)
+        {
+            if (cor == Cor.Branca)
+            {
+                return Cor.Preta;
+            }
+
+            return Cor.Branca;
+        }
+
+        private Peca _king(Cor cor)
+        {
+            foreach (Peca item in PecasEmJogo(cor))
+            {
+                if (item is King)
+                {
+                    return item; 
+                }
+            }
+
+            return null;
+        }
+
+        public bool EstaEmXeque(Cor cor)
+        {
+            Peca k = _king(cor);
+            if (k == null)
+            {
+                throw new TabuleiroException("Não há King da cor " + cor + " no tabuleiro!");
+            }
+
+            foreach(Peca item in PecasEmJogo(_adversaria(cor)))
+            {
+                bool[,] mat = item.MovimentosPossiveis();
+                if (mat[k.Posicao.Linha, k.Posicao.Coluna])
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public void InserirNovaPeca(char coluna, int linha, Peca peca)
         {
             Tab.InserirPeca(peca, new PosicaoXadrez(coluna, linha).ToPosicao());
@@ -118,28 +195,28 @@ namespace Proj001xadrez.Xadrez
         private void InserirPecas()
         {
             InserirNovaPeca('a', 1, new Tower(Tab, Cor.Branca));
-            InserirNovaPeca('b', 1, new Horse(Tab, Cor.Branca));
-            InserirNovaPeca('c', 1, new Bishop(Tab, Cor.Branca));
-            InserirNovaPeca('d', 1, new King(Tab, Cor.Branca));
-            InserirNovaPeca('e', 1, new Queen(Tab, Cor.Branca));
-            InserirNovaPeca('f', 1, new Bishop(Tab, Cor.Branca));
-            InserirNovaPeca('g', 1, new Horse(Tab, Cor.Branca));
+            //InserirNovaPeca('b', 1, new Horse(Tab, Cor.Branca));
+            //InserirNovaPeca('c', 1, new Bishop(Tab, Cor.Branca));
+            //InserirNovaPeca('d', 1, new Queen(Tab, Cor.Branca));
+            InserirNovaPeca('e', 1, new King(Tab, Cor.Branca));
+            //InserirNovaPeca('f', 1, new Bishop(Tab, Cor.Branca));
+            //InserirNovaPeca('g', 1, new Horse(Tab, Cor.Branca));
             InserirNovaPeca('h', 1, new Tower(Tab, Cor.Branca));
 
             InserirNovaPeca('a', 8, new Tower(Tab, Cor.Preta));
-            InserirNovaPeca('b', 8, new Horse(Tab, Cor.Preta));
-            InserirNovaPeca('c', 8, new Bishop(Tab, Cor.Preta));
-            InserirNovaPeca('d', 8, new King(Tab, Cor.Preta));
-            InserirNovaPeca('e', 8, new Queen(Tab, Cor.Preta));
-            InserirNovaPeca('f', 8, new Bishop(Tab, Cor.Preta));
-            InserirNovaPeca('g', 8, new Horse(Tab, Cor.Preta));
+            //InserirNovaPeca('b', 8, new Horse(Tab, Cor.Preta));
+            //InserirNovaPeca('c', 8, new Bishop(Tab, Cor.Preta));
+            //InserirNovaPeca('d', 8, new Queen(Tab, Cor.Preta));
+            InserirNovaPeca('e', 8, new King(Tab, Cor.Preta));
+            //InserirNovaPeca('f', 8, new Bishop(Tab, Cor.Preta));
+            //InserirNovaPeca('g', 8, new Horse(Tab, Cor.Preta));
             InserirNovaPeca('h', 8, new Tower(Tab, Cor.Preta));
 
-            for (char i = 'a'; i <= 'h'; i++)
-            {
-                InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca));
-                InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta));
-            }
+            //for (char i = 'a'; i <= 'h'; i++)
+            //{
+            //    InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca));
+            //    InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta));
+            //}
 
         }
     }
