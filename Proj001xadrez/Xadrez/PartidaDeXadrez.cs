@@ -104,7 +104,7 @@ namespace Proj001xadrez.Xadrez
 
         public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
         {
-            if (!Tab.Peca(origem).PodeMoverPara(destino))
+            if (!Tab.Peca(origem).MovimentoPossivel(destino))
             {
                 throw new TabuleiroException("Posição de destino inválida!");
             }
@@ -235,28 +235,28 @@ namespace Proj001xadrez.Xadrez
         private void InserirPecas()
         {
             InserirNovaPeca('a', 1, new Tower(Tab, Cor.Branca));
-            //InserirNovaPeca('b', 1, new Horse(Tab, Cor.Branca));
-            //InserirNovaPeca('c', 1, new Bishop(Tab, Cor.Branca));
-            //InserirNovaPeca('d', 1, new Queen(Tab, Cor.Branca));
+            InserirNovaPeca('b', 1, new Horse(Tab, Cor.Branca));
+            InserirNovaPeca('c', 1, new Bishop(Tab, Cor.Branca));
+            InserirNovaPeca('d', 1, new Queen(Tab, Cor.Branca));
             InserirNovaPeca('e', 1, new King(Tab, Cor.Branca));
-            //InserirNovaPeca('f', 1, new Bishop(Tab, Cor.Branca));
-            //InserirNovaPeca('g', 1, new Horse(Tab, Cor.Branca));
+            InserirNovaPeca('f', 1, new Bishop(Tab, Cor.Branca));
+            InserirNovaPeca('g', 1, new Horse(Tab, Cor.Branca));
             InserirNovaPeca('h', 1, new Tower(Tab, Cor.Branca));
 
             InserirNovaPeca('a', 8, new Tower(Tab, Cor.Preta));
-            //InserirNovaPeca('b', 8, new Horse(Tab, Cor.Preta));
-            //InserirNovaPeca('c', 8, new Bishop(Tab, Cor.Preta));
-            //InserirNovaPeca('d', 8, new Queen(Tab, Cor.Preta));
+            InserirNovaPeca('b', 8, new Horse(Tab, Cor.Preta));
+            InserirNovaPeca('c', 8, new Bishop(Tab, Cor.Preta));
+            InserirNovaPeca('d', 8, new Queen(Tab, Cor.Preta));
             InserirNovaPeca('e', 8, new King(Tab, Cor.Preta));
-            //InserirNovaPeca('f', 8, new Bishop(Tab, Cor.Preta));
-            //InserirNovaPeca('g', 8, new Horse(Tab, Cor.Preta));
+            InserirNovaPeca('f', 8, new Bishop(Tab, Cor.Preta));
+            InserirNovaPeca('g', 8, new Horse(Tab, Cor.Preta));
             InserirNovaPeca('h', 8, new Tower(Tab, Cor.Preta));
 
-            //for (char i = 'a'; i <= 'h'; i++)
-            //{
-            //    InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca));
-            //    InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta));
-            //}
+            for (char i = 'a'; i <= 'h'; i++)
+            {
+                InserirNovaPeca(i, 2, new Pawn(Tab, Cor.Branca));
+                InserirNovaPeca(i, 7, new Pawn(Tab, Cor.Preta));
+            }
 
         }
     }

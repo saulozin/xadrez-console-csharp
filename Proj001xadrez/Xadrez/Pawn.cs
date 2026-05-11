@@ -11,10 +11,15 @@ namespace Proj001xadrez.Xadrez
 
         }
 
-        private bool _podeMover(Posicao pos)
+        private bool _existeInimigo(Posicao pos)
         {
             Peca p = Tabuleiro.Peca(pos);
-            return p == null || p.Cor != Cor;
+            return p != null && p.Cor != Cor;
+        }
+
+        private bool _livre(Posicao pos)
+        {
+            return Tabuleiro.Peca(pos) == null;
         }
 
         public override bool[,] MovimentosPossiveis()
@@ -23,19 +28,57 @@ namespace Proj001xadrez.Xadrez
 
             Posicao pos = new Posicao(0, 0);
 
-
-            // acima
-            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
-            if (Tabuleiro.PosicaoValida(pos) && _podeMover(pos))
+            if (Cor == Cor.Branca)
             {
-                mat[pos.Linha, pos.Coluna] = true;
+                pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna);
+                if (Tabuleiro.PosicaoValida(pos) && _livre(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+
+                pos.DefinirValores(Posicao.Linha - 2, Posicao.Coluna);
+                if (Tabuleiro.PosicaoValida(pos) && _livre(pos) && QteMovimentos == 0)
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+
+                pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna - 1);
+                if (Tabuleiro.PosicaoValida(pos) && _existeInimigo(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+
+                pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
+                if (Tabuleiro.PosicaoValida(pos) && _existeInimigo(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
             }
-
-            // abaixo
-            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
-            if (Tabuleiro.PosicaoValida(pos) && _podeMover(pos))
+            else
             {
-                mat[pos.Linha, pos.Coluna] = true;
+                pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna);
+                if (Tabuleiro.PosicaoValida(pos) && _livre(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+
+                pos.DefinirValores(Posicao.Linha + 2, Posicao.Coluna);
+                if (Tabuleiro.PosicaoValida(pos) && _livre(pos) && QteMovimentos == 0)
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+
+                pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
+                if (Tabuleiro.PosicaoValida(pos) && _existeInimigo(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+
+                pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
+                if (Tabuleiro.PosicaoValida(pos) && _existeInimigo(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
             }
 
             return mat;
